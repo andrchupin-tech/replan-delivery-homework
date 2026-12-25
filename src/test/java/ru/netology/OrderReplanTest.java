@@ -60,7 +60,8 @@ public class OrderReplanTest {
         $("[data-test-id='date'] input").click();
         $("[data-test-id='date'] input").press(Keys.chord(Keys.CONTROL, "a"));
         $("[data-test-id='date'] input").press(Keys.BACK_SPACE);
-        $("[data-test-id='date'] input").setValue(secondDate);$("[data-test-id='name'] input").setValue(user.getName());
+        $("[data-test-id='date'] input").setValue(secondDate);
+        $("[data-test-id='name'] input").setValue(user.getName());
         $("[data-test-id='phone'] input").setValue(user.getPhone());
         $(".checkbox__box").click();
         $("button.button_view_extra").click();

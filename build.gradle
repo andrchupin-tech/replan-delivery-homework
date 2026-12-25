@@ -36,14 +36,10 @@ dependencies {
 
 test {
     useJUnitPlatform()
-    systemProperty 'allure.results.directory', "${project.buildDir}/allure-results"
     systemProperty 'selenide.headless', System.getProperty('selenide.headless')
     systemProperty 'chromeoptions.prefs', System.getProperty('chromeoptions.prefs', "profile.password_manager_leak_detection=false")
 }
 
 allure {
-    version = '2.24.0'
-    useJUnit5 {
-        version = '2.24.0'
-    }
+    version = '3.0.0'
 }
