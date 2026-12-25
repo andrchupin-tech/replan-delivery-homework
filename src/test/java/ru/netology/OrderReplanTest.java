@@ -40,6 +40,7 @@ public class OrderReplanTest {
 
         // Первая заявка
         $("[data-test-id='city'] input").setValue(user.getCity());
+        $("[data-test-id='city'] input").press(Keys.TAB);
         $("[data-test-id='date'] input").click();
         $("[data-test-id='date'] input").press(Keys.chord(Keys.CONTROL, "a"));
         $("[data-test-id='date'] input").press(Keys.BACK_SPACE);
@@ -55,11 +56,11 @@ public class OrderReplanTest {
         // Повторная заявка с новой датой
         open("http://localhost:9999");
         $("[data-test-id='city'] input").setValue(user.getCity());
+        $("[data-test-id='city'] input").press(Keys.TAB);
         $("[data-test-id='date'] input").click();
         $("[data-test-id='date'] input").press(Keys.chord(Keys.CONTROL, "a"));
         $("[data-test-id='date'] input").press(Keys.BACK_SPACE);
-        $("[data-test-id='date'] input").setValue(secondDate);
-        $("[data-test-id='name'] input").setValue(user.getName());
+        $("[data-test-id='date'] input").setValue(secondDate);$("[data-test-id='name'] input").setValue(user.getName());
         $("[data-test-id='phone'] input").setValue(user.getPhone());
         $(".checkbox__box").click();
         $("button.button_view_extra").click();
