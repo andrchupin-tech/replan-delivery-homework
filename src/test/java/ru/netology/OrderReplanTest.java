@@ -1,6 +1,8 @@
 package ru.netology;
 
-import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.logevents.SelenideLogger;
+import io.qameta.allure.selenide.AllureSelenide;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.Keys;
@@ -14,11 +16,15 @@ import static com.codeborne.selenide.Condition.*;
 
 public class OrderReplanTest {
 
+    @BeforeAll
+    public static void setupAll() {
+        SelenideLogger.addListener("AllureSelenide", new AllureSelenide()
+                .screenshots(true)
+                .savePageSource(true));
+    }
+
     @BeforeEach
     void setUp() {
-        Configuration.browser = "chrome";
-        Configuration.headless = Boolean.parseBoolean(System.getProperty("selenide.headless", "false"));
-        Configuration.timeout = 15000;
         open("http://localhost:9999");
     }
 
@@ -34,31 +40,39 @@ public class OrderReplanTest {
 
         // Первая заявка
         $("[data-test-id='city'] input").setValue(user.getCity());
-        $("[data-test-id='date'] input").clear();
+        $("[data-test-id='date'] input").click();
+        $("[data-test-id='date'] input").press(Keys.chord(Keys.CONTROL, "a"));
+        $("[data-test-id='date'] input").press(Keys.BACK_SPACE);
         $("[data-test-id='date'] input").setValue(firstDate);
-        $("[data-test-id='date'] input").press(Keys.ENTER);
         $("[data-test-id='name'] input").setValue(user.getName());
         $("[data-test-id='phone'] input").setValue(user.getPhone());
         $(".checkbox__box").click();
         $("button.button_view_extra").click();
-        $("[data-test-id='success-notification']").shouldBe(visible, Duration.ofSeconds(20));
+        $("[data-test-id='success-notification']")
+                .shouldBe(visible, Duration.ofSeconds(20))
+                .shouldHave(text("Встреча успешно запланирована на " + firstDate));
 
         // Повторная заявка с новой датой
         open("http://localhost:9999");
         $("[data-test-id='city'] input").setValue(user.getCity());
-        $("[data-test-id='date'] input").clear();
+        $("[data-test-id='date'] input").click();
+        $("[data-test-id='date'] input").press(Keys.chord(Keys.CONTROL, "a"));
+        $("[data-test-id='date'] input").press(Keys.BACK_SPACE);
         $("[data-test-id='date'] input").setValue(secondDate);
-        $("[data-test-id='date'] input").press(Keys.ENTER);
         $("[data-test-id='name'] input").setValue(user.getName());
         $("[data-test-id='phone'] input").setValue(user.getPhone());
         $(".checkbox__box").click();
         $("button.button_view_extra").click();
 
         // Появляется предложение перепланировать
-        $("[data-test-id='replan-notification']").shouldBe(visible, Duration.ofSeconds(20));
+        $("[data-test-id='replan-notification']")
+                .shouldBe(visible, Duration.ofSeconds(20))
+                .shouldHave(text("У вас уже запланирована встреча на другую дату. Перепланировать?"));
         $("[data-test-id='replan-notification'] button").click();
 
         // Успешное перепланирование
-        $("[data-test-id='success-notification']").shouldBe(visible, Duration.ofSeconds(20));
+        $("[data-test-id='success-notification']")
+                .shouldBe(visible, Duration.ofSeconds(20))
+                .shouldHave(text("Встреча успешно запланирована на " + secondDate));
     }
 }
